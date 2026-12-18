@@ -3,5 +3,5 @@
   "max_depth": null,
   "test_size": 0.25,
   "seed": 42,
-  "label_noise": 0.0
+  "label_noise": 0.3
 }
