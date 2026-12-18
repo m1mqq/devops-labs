@@ -1,0 +1,19 @@
+$ docker ps (ci + ml-app)
+NAMES     IMAGE                STATUS          PORTS
+ml-app    ml-app:PR-1-2        Up 11 minutes   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+gitea     gitea/gitea:latest   Up 16 minutes   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+jenkins   ci-jenkins           Up 21 minutes   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+
+$ ls models/*
+== PR-1-2
+metrics.json
+model.joblib
+== PR-2-1
+metrics.json
+model.joblib
+
+$ metrics.json
+== PR-1-2
+0.958 0.967 {'n_estimators': 200, 'max_depth': None, 'test_size': 0.25, 'seed': 42, 'label_noise': 0.0}
+== PR-2-1
+0.8462 0.869 {'n_estimators': 100, 'max_depth': None, 'test_size': 0.25, 'seed': 42, 'label_noise': 0.3}

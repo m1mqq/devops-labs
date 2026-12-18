@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: deadlines-config
+  namespace: deadlines
+data:
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: deadlines
+  DB_USER: deadlines
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: deadlines-secret
+  namespace: deadlines
+type: Opaque
+stringData:            # навчальне значення; у реальному проєкті секрет не зберігають у git
+  DB_PASSWORD: deadlines_pass
+  POSTGRES_PASSWORD: deadlines_pass

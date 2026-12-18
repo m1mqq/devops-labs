@@ -1,0 +1,24 @@
+$ docker ps
+NAMES               IMAGE                   STATUS                        PORTS
+deadlines-pgadmin   dpage/pgadmin4:latest   Up About a minute             0.0.0.0:5050->80/tcp, [::]:5050->80/tcp
+deadlines-api       lr1-api                 Up About a minute (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+deadlines-db        postgres:16-alpine      Up About a minute (healthy)   127.0.0.1:5433->5432/tcp
+
+$ docker network ls | grep lr1
+33d4c99f1682   lr1_backend   bridge    local
+
+$ docker volume ls | grep lr1
+local     lr1_pgadmin-data
+local     lr1_pgdata
+
+$ docker exec deadlines-db psql -U deadlines -c "SELECT id, subject, title, due FROM deadlines;"
+ id | subject |        title        |    due     
+----+---------+---------------------+------------
+  1 | DevOps  | Практичний проект 1 | 2026-12-21
+  2 | DevOps  | Запис з хоста       | 2026-12-22
+(2 rows)
+
+
+$ docker images lr1-api
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+lr1-api:latest   1822ea358ce9        211MB           52MB   U    

@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: deadlines-db
+    environment:
+      POSTGRES_USER: ${DB_USER:-deadlines}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-deadlines_pass}
+      POSTGRES_DB: ${DB_NAME:-deadlines}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5433:5432"   # для застосунку, запущеного на хості
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-deadlines} -d ${DB_NAME:-deadlines}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    container_name: deadlines-api
+    environment:
+      DATABASE_URL: postgresql://${DB_USER:-deadlines}:${DB_PASSWORD:-deadlines_pass}@db:5432/${DB_NAME:-deadlines}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    networks: [backend]
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: deadlines-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin_pass}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    ports:
+      - "5050:80"
+    depends_on: [db]
+    networks: [backend]
+
+networks:
+  backend:
+
+volumes:
+  pgdata:
+  pgadmin-data:

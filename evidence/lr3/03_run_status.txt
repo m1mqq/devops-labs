@@ -1,0 +1,4 @@
+E:\Dev\devops\lr3\.venv\Lib\site-packages\kfp\client\client.py:159: FutureWarning: This client only works with Kubeflow Pipeline v2.0.0-beta.2 and later versions.
+  warnings.warn(
+Experiment details: http://localhost:8888/#/experiments/details/43f00063-b69f-4d0c-a741-b65a18abddb3
+04:28:09 SUCCEEDED

@@ -1,0 +1,65 @@
+# 1) emptyDir: два контейнери одного пода обмінюються логами
+apiVersion: v1
+kind: Pod
+metadata:
+  name: log-sidecar
+  namespace: deadlines
+  labels: {app: log-sidecar}
+spec:
+  containers:
+    - name: writer
+      image: busybox:1.36
+      command: ["sh", "-c", "i=0; while true; do i=$((i+1)); echo \"$(date -u +%FT%TZ) event $i from writer\" >> /logs/app.log; sleep 3; done"]
+      volumeMounts: [{name: logs, mountPath: /logs}]
+    - name: reader
+      image: busybox:1.36
+      command: ["sh", "-c", "touch /logs/app.log; tail -n+1 -f /logs/app.log"]
+      volumeMounts: [{name: logs, mountPath: /logs}]
+  volumes:
+    - name: logs
+      emptyDir: {}
+---
+# 2) hostPath: різні поди (різні Deployment) обмінюються даними через каталог ноди
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: producer
+  namespace: deadlines
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: producer}
+  template:
+    metadata:
+      labels: {app: producer}
+    spec:
+      containers:
+        - name: producer
+          image: busybox:1.36
+          command: ["sh", "-c", "i=0; while true; do i=$((i+1)); echo \"$(date -u +%FT%TZ) cache entry $i\" >> /shared/cache.txt; sleep 4; done"]
+          volumeMounts: [{name: shared, mountPath: /shared}]
+      volumes:
+        - name: shared
+          hostPath: {path: /var/local-data/shared, type: DirectoryOrCreate}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: consumer
+  namespace: deadlines
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: consumer}
+  template:
+    metadata:
+      labels: {app: consumer}
+    spec:
+      containers:
+        - name: consumer
+          image: busybox:1.36
+          command: ["sh", "-c", "until [ -f /shared/cache.txt ]; do sleep 1; done; tail -n+1 -f /shared/cache.txt"]
+          volumeMounts: [{name: shared, mountPath: /shared, readOnly: true}]
+      volumes:
+        - name: shared
+          hostPath: {path: /var/local-data/shared, type: DirectoryOrCreate}

@@ -1,0 +1,21 @@
+name: lr4-ci
+on:
+  pull_request:
+    paths: ["lr4/ml-app/**", ".github/workflows/lr4-ci.yaml"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lr4/ml-app
+    steps:
+      - uses: actions/checkout@v4
+      - name: Збірка Docker-образу
+        run: docker build -t ml-app .
+      - name: Тести
+        run: docker run --rm ml-app pytest -q
+      - name: Навчання моделі та перевірка метрики (CT + quality gate)
+        run: |
+          docker run --rm -v "$PWD/model:/model" ml-app python train.py --out /model
+          docker run --rm -e MIN_ACCURACY=0.93 -v "$PWD/model:/model:ro" ml-app python check_quality.py /model

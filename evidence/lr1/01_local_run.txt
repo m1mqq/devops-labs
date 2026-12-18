@@ -1,0 +1,6 @@
+$ curl http://localhost:8001/health
+{"db":"sqlite","status":"ok"}
+$ curl -X POST http://localhost:8001/deadlines -H "Content-Type: application/json" -d "{\"subject\":\"DevOps\",\"title\":\"Local run\",\"due\":\"2026-12-21\"}"
+{"due":"2026-12-21","id":1,"subject":"DevOps","title":"Local run"}
+$ curl http://localhost:8001/deadlines
+[{"done":0,"due":"2026-12-21","id":1,"subject":"DevOps","title":"Local run"}]

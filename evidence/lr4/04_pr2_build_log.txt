@@ -1,0 +1,78 @@
+Pull request #2 event
+Looking up repository devops/ml-app
+Querying the current revision of pull request #2...
+Current revision of pull request #2 is 52aedc624daadc3fb30fbb465fcb52684280342f
+Obtained Jenkinsfile from 52aedc624daadc3fb30fbb465fcb52684280342f
+Running on Jenkins in /var/jenkins_home/workspace/devops-gitea_ml-app_PR-2
+Checking out Revision 52aedc624daadc3fb30fbb465fcb52684280342f (feature/noisy-labels)
+Commit message: "Повторний запуск CI для PR з шумом у мітках"
+First time build. Skipping changelog.
+[Gitea] Notifying pull request build status: PENDING Build started...
+[Gitea] Notified
++ docker build -t ml-app:PR-2-1 .
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+Sending build context to Docker daemon  18.94kB
+Step 1/8 : FROM python:3.12-slim
+ ---> 5b5fe805d367
+Step 2/8 : ENV PYTHONUNBUFFERED=1 MODEL_DIR=/model
+ ---> Using cache
+ ---> 55f533717e75
+Step 3/8 : WORKDIR /srv
+ ---> Using cache
+ ---> fe33b1bb6809
+Step 4/8 : COPY requirements.txt .
+ ---> Using cache
+ ---> 7036e15eefef
+Step 5/8 : RUN pip install --no-cache-dir -r requirements.txt
+ ---> Using cache
+ ---> 9ab4dd231494
+Step 6/8 : COPY . .
+ ---> d6d00ecadbb1
+Step 7/8 : EXPOSE 8000
+ ---> Running in a77490891be5
+ ---> Removed intermediate container a77490891be5
+ ---> ba9bb91a0e8b
+Step 8/8 : CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "1", "app:app"]
+ ---> Running in 1148d94f474b
+ ---> Removed intermediate container 1148d94f474b
+ ---> 7062da14737a
+Successfully built 7062da14737a
+Successfully tagged ml-app:PR-2-1
++ docker run --rm ml-app:PR-2-1 pytest -q
+....                                                                     [100%]
+=============================== warnings summary ===============================
+tests/test_app.py: 81 warnings
+  /usr/local/lib/python3.12/site-packages/joblib/numpy_pickle.py:188: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    array.shape = self.shape
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 81 warnings in 3.59s
++ docker run --rm -v /run/desktop/mnt/host/e/Dev/devops/models/PR-2-1:/model ml-app:PR-2-1 python train.py --out /model
+{"accuracy": 0.8462, "f1": 0.869, "n_train": 426, "n_test": 143}
++ cat /run/desktop/mnt/host/e/Dev/devops/models/PR-2-1/metrics.json
+{
+  "accuracy": 0.8462,
+  "f1": 0.869,
+  "n_train": 426,
+  "n_test": 143,
+  "config": {
+    "n_estimators": 100,
+    "max_depth": null,
+    "test_size": 0.25,
+    "seed": 42,
+    "label_noise": 0.3
+  },
+  "trained_at": "2026-12-18T02:33:07Z"
+}
++ docker run --rm -e MIN_ACCURACY=0.93 -v /run/desktop/mnt/host/e/Dev/devops/models/PR-2-1:/model:ro ml-app:PR-2-1 python check_quality.py /model
+accuracy=0.8462 threshold=0.9300
+QUALITY GATE FAILED: модель гірша за поріг, розгортання скасовано
+Stage "CD: deploy" skipped due to earlier failure(s)
+Pipeline завершився з помилкою; попередня версія застосунку (якщо була) продовжує працювати
+ERROR: script returned exit code 1
+[Gitea] Notifying pull request build status: FAILURE There was a failure building this commit
+[Gitea] Notified
+[Gitea] do not publish assets due to build being non-Successfully
+Finished: FAILURE

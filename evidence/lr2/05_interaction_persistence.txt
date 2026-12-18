@@ -1,0 +1,21 @@
+$ kubectl -n deadlines exec deploy/api -- python -c "import urllib.request;print(urllib.request.urlopen('http://localhost:8000/health').read().decode())"
+{"db":"postgresql","status":"ok"}
+
+
+$ kubectl -n deadlines get endpoints   # Service знаходить поди за селектором
+NAME       ENDPOINTS                           AGE
+api        10.244.0.16:8000,10.244.0.18:8000   4m41s
+postgres   10.244.0.13:5432                    4m48s
+
+$ kubectl -n deadlines delete pod -l app=postgres   # видаляємо под БД
+pod "postgres-86f46df4f-t5nsq" deleted from deadlines namespace
+Waiting for deployment "postgres" rollout to finish: 0 of 1 updated replicas are available...
+deployment "postgres" successfully rolled out
+
+$ curl http://localhost:30080/deadlines   # дані збереглися завдяки PV/PVC (hostPath)
+[{"done":false,"due":"2026-12-21","id":1,"subject":"DevOps","title":"Практичний проект 2"}]
+
+
+$ curl -H "Host: deadlines.localtest.me" http://localhost:8081/deadlines   # через Ingress
+[{"done":false,"due":"2026-12-21","id":1,"subject":"DevOps","title":"Практичний проект 2"}]
+

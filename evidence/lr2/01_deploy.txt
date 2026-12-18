@@ -1,0 +1,49 @@
+$ ./k8s-deploy.sh up
+>> створюємо кластер kind 'devops'
+Creating cluster "devops" ...
+ ✓ Ensuring node image (kindest/node:v1.32.2) 🖼
+ ✓ Preparing nodes 📦 
+ ✓ Writing configuration 📜
+ ✓ Starting control-plane 🕹️
+ ✓ Installing CNI 🔌
+ ✓ Installing StorageClass 💾
+ ✓ Waiting ≤ 2m0s for control-plane = Ready ⏳
+Set kubectl context to "kind-devops"
+>> збираємо образ і завантажуємо його у вузол кластера
+>> Ingress-контролер NGINX
+namespace/ingress-nginx created
+service/ingress-nginx-controller created
+service/ingress-nginx-controller-admission created
+deployment.apps/ingress-nginx-controller created
+Waiting for deployment "ingress-nginx-controller" rollout to finish: 0 of 1 updated replicas are available...
+deployment "ingress-nginx-controller" successfully rolled out
+>> metrics-server (для kubectl top)
+service/metrics-server created
+deployment.apps/metrics-server created
+deployment.apps/metrics-server patched
+>> застосовуємо маніфести
+namespace/deadlines created
+namespace/deadlines unchanged
+configmap/deadlines-config created
+secret/deadlines-secret created
+persistentvolume/pg-pv created
+persistentvolumeclaim/pg-pvc created
+deployment.apps/postgres created
+service/postgres created
+deployment.apps/api created
+service/api created
+ingress.networking.k8s.io/api created
+deployment.apps/producer created
+deployment.apps/consumer created
+Waiting for deployment "postgres" rollout to finish: 0 of 1 updated replicas are available...
+deployment "postgres" successfully rolled out
+Waiting for deployment "api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "api" successfully rolled out
+deployment "producer" successfully rolled out
+deployment "consumer" successfully rolled out
+pod/log-sidecar condition met
+>> смоук-тест через NodePort (localhost:30080) та Ingress (localhost:8081)
+{"due":"2026-12-21","id":1,"subject":"DevOps","title":"Практичний проект 2"}
+[{"done":false,"due":"2026-12-21","id":1,"subject":"DevOps","title":"Практичний проект 2"}]
+EXIT 0

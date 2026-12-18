@@ -1,0 +1,31 @@
+jenkins:
+  systemMessage: "Jenkins для практичного проєкту № 4 (CI/CD/CT)"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: "gitea-cred"
+              username: "jenkins-bot"
+              password: "${GITEA_TOKEN}"
+              description: "Токен доступу Jenkins до Gitea"
+unclassified:
+  giteaServers:
+    servers:
+      - displayName: "local-gitea"
+        serverUrl: "http://gitea:3000"
+        manageHooks: true
+        credentialsId: "gitea-cred"
+  location:
+    url: "http://localhost:8080/"

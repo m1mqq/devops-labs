@@ -1,0 +1,12 @@
+$ kubectl top nodes
+NAME                   CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+devops-control-plane   320m         5%       1000Mi          12%         
+
+$ kubectl -n deadlines top pods
+NAME                        CPU(cores)   MEMORY(bytes)   
+api-6bbd8965d6-4lwnn        4m           48Mi            
+api-6bbd8965d6-tsnb9        11m          48Mi            
+consumer-6f4447b7dd-wz9h5   1m           0Mi             
+log-sidecar                 3m           0Mi             
+postgres-86f46df4f-t5nsq    14m          34Mi            
+producer-689bd8f768-xbns7   2m           0Mi             

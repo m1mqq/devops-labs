@@ -1,0 +1,7 @@
+{
+  "n_estimators": 100,
+  "max_depth": null,
+  "test_size": 0.25,
+  "seed": 42,
+  "label_noise": 0.0
+}

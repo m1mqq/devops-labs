@@ -1,0 +1,13 @@
+.venv/
+**/.venv/
+models/
+__pycache__/
+*.pyc
+.env
+jcj.txt
+*.joblib
+evidence/lr1/local.db
+evidence/*.log
+evidence/lr1/*.log
+evidence/run1.txt
+evidence/lr2/01_deploy_raw.txt

@@ -1,0 +1,6 @@
+$ docker compose config (services)
+gitea
+jenkins
+
+hooks:
+1 http://jenkins:8080/gitea-webhook/post ['pull_request_review_request', 'pull_request', 'pull_request_milestone'] active= True

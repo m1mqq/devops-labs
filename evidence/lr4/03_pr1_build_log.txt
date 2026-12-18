@@ -1,0 +1,156 @@
+Pull request #1 event
+Looking up repository devops/ml-app
+Querying the current revision of pull request #1...
+Current revision of pull request #1 is ab636a1abfac7618620b5ef76350c75ea6caf76d
+Obtained Jenkinsfile from ab636a1abfac7618620b5ef76350c75ea6caf76d
+Running on Jenkins in /var/jenkins_home/workspace/devops-gitea_ml-app_PR-1
+Checking out Revision ab636a1abfac7618620b5ef76350c75ea6caf76d (feature/more-trees)
+Commit message: "Trigger CI: ROOT_URL matches the Jenkins Gitea server"
+[Gitea] Notifying pull request build status: PENDING Build started...
+[Gitea] Notified
++ docker build -t ml-app:PR-1-2 .
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+Sending build context to Docker daemon  18.94kB
+Step 1/8 : FROM python:3.12-slim
+3.12-slim: Pulling from library/python
+Digest: sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+Status: Downloaded newer image for python:3.12-slim
+ ---> 5b5fe805d367
+Step 2/8 : ENV PYTHONUNBUFFERED=1 MODEL_DIR=/model
+ ---> Running in d7ca2444d967
+ ---> Removed intermediate container d7ca2444d967
+ ---> 55f533717e75
+Step 3/8 : WORKDIR /srv
+ ---> Running in e4bdf811bbb6
+ ---> Removed intermediate container e4bdf811bbb6
+ ---> fe33b1bb6809
+Step 4/8 : COPY requirements.txt .
+ ---> 7036e15eefef
+Step 5/8 : RUN pip install --no-cache-dir -r requirements.txt
+ ---> Running in bde1a0fa6c2a
+Collecting flask==3.0.3 (from -r requirements.txt (line 1))
+  Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting gunicorn==22.0.0 (from -r requirements.txt (line 2))
+  Downloading gunicorn-22.0.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting scikit-learn==1.5.2 (from -r requirements.txt (line 3))
+  Downloading scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (13 kB)
+Collecting joblib==1.4.2 (from -r requirements.txt (line 4))
+  Downloading joblib-1.4.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting pytest==8.3.3 (from -r requirements.txt (line 5))
+  Downloading pytest-8.3.3-py3-none-any.whl.metadata (7.5 kB)
+Collecting Werkzeug>=3.0.0 (from flask==3.0.3->-r requirements.txt (line 1))
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting Jinja2>=3.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting itsdangerous>=2.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting click>=8.1.3 (from flask==3.0.3->-r requirements.txt (line 1))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting blinker>=1.6.2 (from flask==3.0.3->-r requirements.txt (line 1))
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting packaging (from gunicorn==22.0.0->-r requirements.txt (line 2))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting numpy>=1.19.5 (from scikit-learn==1.5.2->-r requirements.txt (line 3))
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting scipy>=1.6.0 (from scikit-learn==1.5.2->-r requirements.txt (line 3))
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.5.2->-r requirements.txt (line 3))
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting iniconfig (from pytest==8.3.3->-r requirements.txt (line 5))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.3.3->-r requirements.txt (line 5))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->flask==3.0.3->-r requirements.txt (line 1))
+  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+Downloading gunicorn-22.0.0-py3-none-any.whl (84 kB)
+Downloading scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.9/12.9 MB 4.0 MB/s eta 0:00:00
+Downloading joblib-1.4.2-py3-none-any.whl (301 kB)
+Downloading pytest-8.3.3-py3-none-any.whl (342 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 5.3 MB/s eta 0:00:00
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 4.7 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Installing collected packages: threadpoolctl, pluggy, packaging, numpy, MarkupSafe, joblib, itsdangerous, iniconfig, click, blinker, Werkzeug, scipy, pytest, Jinja2, gunicorn, scikit-learn, flask
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 flask-3.0.3 gunicorn-22.0.0 iniconfig-2.3.1 itsdangerous-2.2.0 joblib-1.4.2 numpy-2.5.5 packaging-26.4 pluggy-1.7.0 pytest-8.3.3 scikit-learn-1.5.2 scipy-1.18.1 threadpoolctl-3.8.0
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[0m[91m
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+[0m ---> Removed intermediate container bde1a0fa6c2a
+ ---> 9ab4dd231494
+Step 6/8 : COPY . .
+ ---> c3b56f5a2907
+Step 7/8 : EXPOSE 8000
+ ---> Running in 1269fb8ec3c7
+ ---> Removed intermediate container 1269fb8ec3c7
+ ---> 2601e1e1843f
+Step 8/8 : CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "1", "app:app"]
+ ---> Running in ee088ee18211
+ ---> Removed intermediate container ee088ee18211
+ ---> c281104f9ac2
+Successfully built c281104f9ac2
+Successfully tagged ml-app:PR-1-2
++ docker run --rm ml-app:PR-1-2 pytest -q
+....                                                                     [100%]
+=============================== warnings summary ===============================
+tests/test_app.py: 81 warnings
+  /usr/local/lib/python3.12/site-packages/joblib/numpy_pickle.py:188: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    array.shape = self.shape
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 81 warnings in 6.70s
++ docker run --rm -v /run/desktop/mnt/host/e/Dev/devops/models/PR-1-2:/model ml-app:PR-1-2 python train.py --out /model
+{"accuracy": 0.958, "f1": 0.967, "n_train": 426, "n_test": 143}
++ cat /run/desktop/mnt/host/e/Dev/devops/models/PR-1-2/metrics.json
+{
+  "accuracy": 0.958,
+  "f1": 0.967,
+  "n_train": 426,
+  "n_test": 143,
+  "config": {
+    "n_estimators": 200,
+    "max_depth": null,
+    "test_size": 0.25,
+    "seed": 42,
+    "label_noise": 0.0
+  },
+  "trained_at": "2026-12-18T02:22:12Z"
+}
++ docker run --rm -e MIN_ACCURACY=0.93 -v /run/desktop/mnt/host/e/Dev/devops/models/PR-1-2:/model:ro ml-app:PR-1-2 python check_quality.py /model
+accuracy=0.9580 threshold=0.9300
+QUALITY GATE PASSED
++ docker rm -f ml-app
+Error response from daemon: No such container: ml-app
++ docker run -d --name ml-app -p 8000:8000 -v /run/desktop/mnt/host/e/Dev/devops/models/PR-1-2:/model:ro ml-app:PR-1-2
+7eabe4be342e4bc65b66727f4d599a1e466751d32d2781b595151ddcdaefcf54
++ docker exec ml-app python -c import urllib.request;urllib.request.urlopen('http://localhost:8000/health')
++ break
++ docker exec ml-app python -c 
+import json, urllib.request
+from sklearn.datasets import load_breast_cancer
+x = load_breast_cancer().data[0].tolist()
+req = urllib.request.Request('http://localhost:8000/predict', json.dumps({'features': x}).encode(), {'Content-Type': 'application/json'})
+r = json.loads(urllib.request.urlopen(req).read())
+print('prediction:', r)
+assert r['prediction'] in ('malignant', 'benign')
+prediction: {'class': 0, 'prediction': 'malignant', 'probability': 0.96}
++ docker exec ml-app python -c import urllib.request;print(urllib.request.urlopen('http://localhost:8000/model-info').read().decode())
+{"accuracy":0.958,"config":{"label_noise":0.0,"max_depth":null,"n_estimators":200,"seed":42,"test_size":0.25},"f1":0.967,"n_test":143,"n_train":426,"trained_at":"2026-12-18T02:22:12Z"}
+Розгорнуто модель PR-1-2
+[Gitea] Notifying pull request build status: SUCCESS This commit looks good
+[Gitea] Notified
+Finished: SUCCESS

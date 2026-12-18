@@ -1,0 +1,4 @@
+$ kubectl logs <под шагу> (виведення коду компонентів)
+impl-1941812592: train=426 test=143
+impl-2256651755: accuracy=0.9580 f1=0.9670
+impl-3740865010: trained on 426 rows, trees=100

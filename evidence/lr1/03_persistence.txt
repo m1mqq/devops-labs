@@ -1,0 +1,16 @@
+$ docker compose down            # контейнери видаляються, volume лишається
+ Container deadlines-api Removed 
+ Container deadlines-pgadmin Removed 
+ Container deadlines-db Removed 
+ Network lr1_backend Removed 
+$ docker volume ls | grep lr1
+local     lr1_pgadmin-data
+local     lr1_pgdata
+$ docker compose up -d
+ Container deadlines-db Started 
+ Container deadlines-pgadmin Started 
+ Container deadlines-db Healthy 
+ Container deadlines-api Started 
+$ curl http://localhost:8000/deadlines   # дані збереглися після перестворення контейнерів
+[{"done":false,"due":"2026-12-21","id":1,"subject":"DevOps","title":"Практичний проект 1"}]
+

@@ -1,0 +1,34 @@
+name: lr2-kubernetes
+on:
+  push:
+    branches: [main]
+    paths: ["lr1/**", "lr2/**", ".github/workflows/lr2-k8s.yaml"]
+  pull_request:
+    paths: ["lr1/**", "lr2/**"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Створити кластер kind
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: devops
+          config: lr2/kind-config.yaml
+
+      - name: Розгорнути застосунок скриптом
+        working-directory: lr2
+        run: ./k8s-deploy.sh up
+
+      - name: Стан ресурсів
+        if: always()
+        run: |
+          kubectl -n deadlines get pods,deploy,svc,ingress,pvc
+          kubectl get pv
+
+      - name: Перевірка API
+        run: |
+          curl -fs localhost:30080/health
+          curl -fs -H 'Host: deadlines.localtest.me' localhost:8081/deadlines

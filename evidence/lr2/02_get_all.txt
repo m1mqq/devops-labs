@@ -1,0 +1,57 @@
+$ kubectl get nodes
+NAME                   STATUS   ROLES           AGE   VERSION
+devops-control-plane   Ready    control-plane   10m   v1.32.2
+
+$ kubectl -n deadlines get pods -o wide
+NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
+api-6bbd8965d6-4lwnn        1/1     Running   0          47s     10.244.0.18   devops-control-plane   <none>           <none>
+api-6bbd8965d6-tsnb9        1/1     Running   0          60s     10.244.0.16   devops-control-plane   <none>           <none>
+consumer-6f4447b7dd-wz9h5   1/1     Running   0          58s     10.244.0.17   devops-control-plane   <none>           <none>
+log-sidecar                 2/2     Running   0          4m14s   10.244.0.12   devops-control-plane   <none>           <none>
+postgres-86f46df4f-t5nsq    1/1     Running   0          4m23s   10.244.0.13   devops-control-plane   <none>           <none>
+producer-689bd8f768-xbns7   1/1     Running   0          4m12s   10.244.0.14   devops-control-plane   <none>           <none>
+
+$ kubectl -n deadlines get deployments,replicasets,services,ingress
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api        2/2     2            2           4m22s
+deployment.apps/consumer   1/1     1            1           4m13s
+deployment.apps/postgres   1/1     1            1           4m25s
+deployment.apps/producer   1/1     1            1           4m13s
+
+NAME                                  DESIRED   CURRENT   READY   AGE
+replicaset.apps/api-5f4f5644b         0         0         0       4m22s
+replicaset.apps/api-6bbd8965d6        2         2         2       61s
+replicaset.apps/consumer-6f4447b7dd   1         1         1       60s
+replicaset.apps/consumer-d99d5689     0         0         0       4m13s
+replicaset.apps/postgres-86f46df4f    1         1         1       4m24s
+replicaset.apps/producer-689bd8f768   1         1         1       4m13s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/api        NodePort    10.96.247.192   <none>        80:30080/TCP   4m18s
+service/postgres   ClusterIP   10.96.52.251    <none>        5432/TCP       4m24s
+
+NAME                            CLASS   HOSTS                    ADDRESS     PORTS   AGE
+ingress.networking.k8s.io/api   nginx   deadlines.localtest.me   localhost   80      4m16s
+
+$ kubectl get pv,pvc -A
+NAME    CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM              STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pg-pv   1Gi        RWO            Retain           Bound    deadlines/pg-pvc   manual         <unset>                          4m27s
+NAME     STATUS   VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+pg-pvc   Bound    pg-pv    1Gi        RWO            manual         <unset>                 4m26s
+
+$ kubectl -n deadlines get configmap,secret
+NAME                         DATA   AGE
+configmap/deadlines-config   4      4m29s
+configmap/kube-root-ca.crt   1      4m31s
+
+NAME                      TYPE     DATA   AGE
+secret/deadlines-secret   Opaque   2      4m28s
+
+$ kubectl -n deadlines get pods -o custom-columns=POD:.metadata.name,CONTAINERS:.spec.containers[*].name,STATUS:.status.phase
+POD                         CONTAINERS      STATUS
+api-6bbd8965d6-4lwnn        api             Running
+api-6bbd8965d6-tsnb9        api             Running
+consumer-6f4447b7dd-wz9h5   consumer        Running
+log-sidecar                 writer,reader   Running
+postgres-86f46df4f-t5nsq    postgres        Running
+producer-689bd8f768-xbns7   producer        Running

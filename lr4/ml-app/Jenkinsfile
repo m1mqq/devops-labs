@@ -1,0 +1,54 @@
+pipeline {
+    agent any
+    environment {
+        TAG          = "${env.BRANCH_NAME}-${env.BUILD_NUMBER}"
+        MODEL_DIR    = "${env.MODELS_ROOT}/${env.BRANCH_NAME}-${env.BUILD_NUMBER}"
+        MIN_ACCURACY = "0.93"
+    }
+    stages {
+        stage('CI: build + tests') {
+            steps {
+                sh 'docker build -t ml-app:$TAG .'
+                sh 'docker run --rm ml-app:$TAG pytest -q'
+            }
+        }
+        stage('CT: train model') {
+            steps {
+                sh 'docker run --rm -v $MODEL_DIR:/model ml-app:$TAG python train.py --out /model'
+                sh 'cat $MODEL_DIR/metrics.json'
+            }
+        }
+        stage('Quality gate') {
+            steps {
+                sh 'docker run --rm -e MIN_ACCURACY=$MIN_ACCURACY -v $MODEL_DIR:/model:ro ml-app:$TAG python check_quality.py /model'
+            }
+        }
+        stage('CD: deploy') {
+            steps {
+                sh 'docker rm -f ml-app || true'
+                sh 'docker run -d --name ml-app -p 8000:8000 -v $MODEL_DIR:/model:ro ml-app:$TAG'
+                // перевірка prediction'у запитом до працюючого застосунку
+                sh '''
+                    for i in 1 2 3 4 5 6 7 8 9 10; do
+                      docker exec ml-app python -c "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')" && break
+                      sleep 2
+                    done
+                    docker exec ml-app python -c "
+import json, urllib.request
+from sklearn.datasets import load_breast_cancer
+x = load_breast_cancer().data[0].tolist()
+req = urllib.request.Request('http://localhost:8000/predict', json.dumps({'features': x}).encode(), {'Content-Type': 'application/json'})
+r = json.loads(urllib.request.urlopen(req).read())
+print('prediction:', r)
+assert r['prediction'] in ('malignant', 'benign')
+"
+                    docker exec ml-app python -c "import urllib.request;print(urllib.request.urlopen('http://localhost:8000/model-info').read().decode())"
+                '''
+            }
+        }
+    }
+    post {
+        success { echo "Розгорнуто модель ${env.TAG}" }
+        failure { echo "Pipeline завершився з помилкою; попередня версія застосунку (якщо була) продовжує працювати" }
+    }
+}

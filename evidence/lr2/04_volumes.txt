@@ -1,0 +1,23 @@
+$ kubectl -n deadlines logs log-sidecar -c reader --tail=6   # контейнер reader читає файл, який пише writer через emptyDir
+2026-12-18T01:48:20Z event 61 from writer
+2026-12-18T01:48:23Z event 62 from writer
+2026-12-18T01:48:26Z event 63 from writer
+2026-12-18T01:48:29Z event 64 from writer
+2026-12-18T01:48:32Z event 65 from writer
+2026-12-18T01:48:35Z event 66 from writer
+
+$ kubectl -n deadlines logs deploy/consumer --tail=5   # consumer (інший под) читає дані producer через hostPath
+2026-12-18T01:48:19Z cache entry 28
+2026-12-18T01:48:23Z cache entry 29
+2026-12-18T01:48:27Z cache entry 30
+2026-12-18T01:48:31Z cache entry 31
+2026-12-18T01:48:35Z cache entry 32
+
+$ docker exec devops-control-plane tail -n 3 /var/local-data/shared/cache.txt   # файл на рівні вузла
+$ docker exec devops-control-plane tail -n 3 /var/local-data/shared/cache.txt   # файл на рівні вузла (hostPath)
+2026-12-18T01:48:43Z cache entry 34
+2026-12-18T01:48:47Z cache entry 35
+2026-12-18T01:48:51Z cache entry 36
+$ docker exec devops-control-plane ls /var/local-data/   # каталоги PV/hostPath на вузлі
+pg
+shared

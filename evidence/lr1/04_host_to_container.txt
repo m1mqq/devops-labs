@@ -1,0 +1,9 @@
+$ DATABASE_URL=postgresql://deadlines:***@127.0.0.1:5433/deadlines PORT=8002 python app/main.py   # додаток на хості, БД у контейнері
+$ curl http://localhost:8002/health
+{"db":"postgresql","status":"ok"}
+$ curl -X POST http://localhost:8002/deadlines ...   # запис із хост-додатку
+{"due":"2026-12-22","id":2,"subject":"DevOps","title":"Запис з хоста"}
+
+$ curl http://localhost:8000/deadlines   # читаємо через API у контейнері
+[{"done":false,"due":"2026-12-21","id":1,"subject":"DevOps","title":"Практичний проект 1"},{"done":false,"due":"2026-12-22","id":2,"subject":"DevOps","title":"Запис з хоста"}]
+

@@ -1,0 +1,4 @@
+$ docker stats --no-stream kfp-control-plane
+NAME                CPU %     MEM USAGE / LIMIT
+kfp-control-plane   25.00%    2.877GiB / 7.69GiB
+

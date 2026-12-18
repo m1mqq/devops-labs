@@ -1,0 +1,36 @@
+services:
+  gitea:
+    image: gitea/gitea:latest
+    container_name: gitea
+    environment:
+      - GITEA__webhook__ALLOWED_HOST_LIST=private,loopback,172.16.0.0/12
+      - GITEA__security__INSTALL_LOCK=true
+      - GITEA__service__DISABLE_REGISTRATION=true
+      - GITEA__server__ROOT_URL=http://gitea:3000/
+      - GITEA__server__DOMAIN=gitea
+    ports: ["3000:3000"]
+    volumes: ["gitea-data:/data"]
+    networks: [ci]
+
+  jenkins:
+    build: ./jenkins
+    container_name: jenkins
+    user: root                       # лише для навчального стенду
+    environment:
+      - JENKINS_ADMIN_PASSWORD=${JENKINS_ADMIN_PASSWORD}
+      - GITEA_TOKEN=${GITEA_TOKEN}
+      - MODELS_ROOT=${MODELS_ROOT}
+    ports: ["8080:8080"]
+    volumes:
+      - jenkins-data:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      # каталог моделей на хості (E:\Dev\devops\models); шлях однаковий для Jenkins і для Docker-демона
+      - ${MODELS_ROOT}:${MODELS_ROOT}
+    networks: [ci]
+
+networks:
+  ci:
+
+volumes:
+  gitea-data:
+  jenkins-data:

@@ -1,0 +1,39 @@
+$ kubectl get pods -n kubeflow
+NAME                                                           READY   STATUS      RESTARTS        AGE
+breast-cancer-mlops-b76nb-system-container-driver-1095183292   0/2     Completed   0               3m10s
+breast-cancer-mlops-b76nb-system-container-driver-3618726310   0/2     Completed   0               5m3s
+breast-cancer-mlops-b76nb-system-container-driver-735629245    0/2     Completed   0               102s
+breast-cancer-mlops-b76nb-system-container-impl-1941812592     0/2     Completed   0               4m43s
+breast-cancer-mlops-b76nb-system-container-impl-2256651755     0/2     Completed   0               82s
+breast-cancer-mlops-b76nb-system-container-impl-3740865010     0/2     Completed   0               2m49s
+breast-cancer-mlops-b76nb-system-dag-driver-983006044          0/2     Completed   0               5m50s
+cache-deployer-deployment-5584f6c664-k8xzd                     1/1     Running     0               21m
+cache-server-7fd4bd7f96-9r7d4                                  1/1     Running     0               21m
+metadata-envoy-deployment-74c68d6ddc-7m5qg                     1/1     Running     0               21m
+metadata-grpc-deployment-5fcbf585b6-zsg66                      1/1     Running     3 (6m50s ago)   7m56s
+metadata-writer-69b84645d6-vb2vh                               1/1     Running     0               6m51s
+ml-pipeline-c45b9ff85-88k48                                    1/1     Running     5 (9m5s ago)    21m
+ml-pipeline-persistenceagent-567778b44d-lld2n                  1/1     Running     2 (11m ago)     21m
+ml-pipeline-scheduledworkflow-56f8c645cd-z5j4s                 1/1     Running     5 (10m ago)     21m
+ml-pipeline-ui-8554bff57f-gcm6s                                1/1     Running     0               21m
+ml-pipeline-viewer-crd-6f647dd7fb-crjcs                        1/1     Running     0               21m
+ml-pipeline-visualizationserver-86d696cfdd-l66lx               1/1     Running     0               21m
+mysql-5d8f5f7c8b-592r8                                         1/1     Running     0               8m1s
+seaweedfs-87fb6bff9-tktn4                                      1/1     Running     0               21m
+workflow-controller-9dc77b6d-rcj78                             1/1     Running     0               21m
+
+$ kubectl get workflows
+NAME                        STATUS      AGE     MESSAGE
+breast-cancer-mlops-b76nb   Succeeded   5m50s   
+
+$ kubectl get svc
+NAME                              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                                                   AGE
+cache-server                      ClusterIP   10.96.114.50    <none>        443/TCP                                                   21m
+metadata-envoy-service            ClusterIP   10.96.176.233   <none>        9090/TCP                                                  21m
+metadata-grpc-service             ClusterIP   10.96.72.41     <none>        8080/TCP                                                  21m
+minio-service                     ClusterIP   10.96.101.246   <none>        9000/TCP                                                  21m
+ml-pipeline                       ClusterIP   10.96.230.117   <none>        8888/TCP,8887/TCP                                         21m
+ml-pipeline-ui                    ClusterIP   10.96.217.68    <none>        80/TCP                                                    21m
+ml-pipeline-visualizationserver   ClusterIP   10.96.121.136   <none>        8888/TCP                                                  21m
+mysql                             ClusterIP   10.96.220.94    <none>        3306/TCP                                                  21m
+seaweedfs                         ClusterIP   10.96.154.63    <none>        8111/TCP,8333/TCP,9333/TCP,19333/TCP,18888/TCP,8888/TCP   21m

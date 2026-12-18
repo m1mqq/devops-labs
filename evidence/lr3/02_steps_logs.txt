@@ -1,0 +1,72 @@
+$ kubectl get pods (шаги pipeline)
+breast-cancer-mlops-b76nb-system-dag-driver-983006044          0/2     Completed   0               5m51s
+breast-cancer-mlops-b76nb-system-container-driver-3618726310   0/2     Completed   0               5m4s
+breast-cancer-mlops-b76nb-system-container-impl-1941812592     0/2     Completed   0               4m44s
+breast-cancer-mlops-b76nb-system-container-driver-1095183292   0/2     Completed   0               3m11s
+breast-cancer-mlops-b76nb-system-container-impl-3740865010     0/2     Completed   0               2m50s
+breast-cancer-mlops-b76nb-system-container-driver-735629245    0/2     Completed   0               103s
+breast-cancer-mlops-b76nb-system-container-impl-2256651755     0/2     Completed   0               83s
+
+== breast-cancer-mlops-b76nb-system-container-driver-1095183292
+    },
+    "outputFile": "/minio/mlpipeline/v2/artifacts/breast-cancer-mlops/9fb395f7-4536-401c-be73-515420b7c56b/train-model/2172accf-72fd-41cd-be2d-36417434fb72/output_metadata.json"
+  }
+}
+time="2026-12-18T03:25:17.809Z" level=info msg="sub-process exited" argo=true error="<nil>"
+time="2026-12-18T03:25:17.809Z" level=info msg="/tmp/outputs/pod-spec-patch -> /var/run/argo/outputs/parameters//tmp/outputs/pod-spec-patch" argo=true
+time="2026-12-18T03:25:17.810Z" level=info msg="/tmp/outputs/cached-decision -> /var/run/argo/outputs/parameters//tmp/outputs/cached-decision" argo=true
+time="2026-12-18T03:25:17.810Z" level=info msg="/tmp/outputs/condition -> /var/run/argo/outputs/parameters//tmp/outputs/condition" argo=true
+== breast-cancer-mlops-b76nb-system-container-driver-3618726310
+    },
+    "outputFile": "/minio/mlpipeline/v2/artifacts/breast-cancer-mlops/9fb395f7-4536-401c-be73-515420b7c56b/prepare-data/bc163ccb-3144-44dd-9706-3c8965fc8bb5/output_metadata.json"
+  }
+}
+time="2026-12-18T03:23:25.099Z" level=info msg="sub-process exited" argo=true error="<nil>"
+time="2026-12-18T03:23:25.099Z" level=info msg="/tmp/outputs/pod-spec-patch -> /var/run/argo/outputs/parameters//tmp/outputs/pod-spec-patch" argo=true
+time="2026-12-18T03:23:25.100Z" level=info msg="/tmp/outputs/cached-decision -> /var/run/argo/outputs/parameters//tmp/outputs/cached-decision" argo=true
+time="2026-12-18T03:23:25.101Z" level=info msg="/tmp/outputs/condition -> /var/run/argo/outputs/parameters//tmp/outputs/condition" argo=true
+== breast-cancer-mlops-b76nb-system-container-driver-735629245
+    },
+    "outputFile": "/minio/mlpipeline/v2/artifacts/breast-cancer-mlops/9fb395f7-4536-401c-be73-515420b7c56b/evaluate/ddbd7616-a064-47c9-8e95-20c80f80d4a5/output_metadata.json"
+  }
+}
+time="2026-12-18T03:26:45.313Z" level=info msg="sub-process exited" argo=true error="<nil>"
+time="2026-12-18T03:26:45.313Z" level=info msg="/tmp/outputs/pod-spec-patch -> /var/run/argo/outputs/parameters//tmp/outputs/pod-spec-patch" argo=true
+time="2026-12-18T03:26:45.315Z" level=info msg="/tmp/outputs/cached-decision -> /var/run/argo/outputs/parameters//tmp/outputs/cached-decision" argo=true
+time="2026-12-18T03:26:45.315Z" level=info msg="/tmp/outputs/condition -> /var/run/argo/outputs/parameters//tmp/outputs/condition" argo=true
+== breast-cancer-mlops-b76nb-system-container-impl-1941812592
+I1218 03:24:53.940266      21 object_store.go:180] uploadFile(localFilePath="/minio/mlpipeline/v2/artifacts/breast-cancer-mlops/9fb395f7-4536-401c-be73-515420b7c56b/prepare-data/bc163ccb-3144-44dd-970
+I1218 03:24:54.407524      21 launcher_v2.go:625] outputArtifact in uploadOutputArtifacts call: %!(EXTRA string=test_csv)
+I1218 03:24:54.412940      21 object_store.go:180] uploadFile(localFilePath="/minio/mlpipeline/v2/artifacts/breast-cancer-mlops/9fb395f7-4536-401c-be73-515420b7c56b/prepare-data/bc163ccb-3144-44dd-970
+I1218 03:24:54.626317      21 launcher_v2.go:625] outputArtifact in uploadOutputArtifacts call: %!(EXTRA string=train_csv)
+I1218 03:24:54.633265      21 object_store.go:180] uploadFile(localFilePath="/minio/mlpipeline/v2/artifacts/breast-cancer-mlops/9fb395f7-4536-401c-be73-515420b7c56b/prepare-data/bc163ccb-3144-44dd-970
+I1218 03:24:55.172375      21 launcher_v2.go:193] publish success.
+I1218 03:24:55.405186      21 client.go:750] Attempting to update DAG state
+time="2026-12-18T03:24:56.086Z" level=info msg="sub-process exited" argo=true error="<nil>"
+== breast-cancer-mlops-b76nb-system-container-impl-2256651755
+}
+I1218 03:27:44.500511      21 launcher_v2.go:625] outputArtifact in uploadOutputArtifacts call: %!(EXTRA string=executor-logs)
+I1218 03:27:44.640011      21 object_store.go:180] uploadFile(localFilePath="/minio/mlpipeline/v2/artifacts/breast-cancer-mlops/9fb395f7-4536-401c-be73-515420b7c56b/evaluate/ddbd7616-a064-47c9-8e95-20
+I1218 03:27:44.731603      21 launcher_v2.go:625] outputArtifact in uploadOutputArtifacts call: %!(EXTRA string=metrics)
+W1218 03:27:44.731689      21 launcher_v2.go:644] Local filepath "/minio/mlpipeline/v2/artifacts/breast-cancer-mlops/9fb395f7-4536-401c-be73-515420b7c56b/evaluate/ddbd7616-a064-47c9-8e95-20c80f80d4a5/
+I1218 03:27:45.102864      21 launcher_v2.go:193] publish success.
+I1218 03:27:45.148105      21 client.go:750] Attempting to update DAG state
+time="2026-12-18T03:27:46.053Z" level=info msg="sub-process exited" argo=true error="<nil>"
+== breast-cancer-mlops-b76nb-system-container-impl-3740865010
+}
+I1218 03:26:21.051494      21 launcher_v2.go:625] outputArtifact in uploadOutputArtifacts call: %!(EXTRA string=executor-logs)
+I1218 03:26:21.194024      21 object_store.go:180] uploadFile(localFilePath="/minio/mlpipeline/v2/artifacts/breast-cancer-mlops/9fb395f7-4536-401c-be73-515420b7c56b/train-model/2172accf-72fd-41cd-be2d
+I1218 03:26:21.720692      21 launcher_v2.go:625] outputArtifact in uploadOutputArtifacts call: %!(EXTRA string=model)
+I1218 03:26:21.732580      21 object_store.go:180] uploadFile(localFilePath="/minio/mlpipeline/v2/artifacts/breast-cancer-mlops/9fb395f7-4536-401c-be73-515420b7c56b/train-model/2172accf-72fd-41cd-be2d
+I1218 03:26:22.224912      21 launcher_v2.go:193] publish success.
+I1218 03:26:22.270327      21 client.go:750] Attempting to update DAG state
+time="2026-12-18T03:26:23.200Z" level=info msg="sub-process exited" argo=true error="<nil>"
+== breast-cancer-mlops-b76nb-system-dag-driver-983006044
+I1218 03:23:04.024303      21 client.go:338] Pipeline Context: id:1 name:"breast-cancer-mlops" type_id:10 type:"system.Pipeline" create_time_since_epoch:1797564183989 last_update_time_since_epoch:1797
+I1218 03:23:04.199927      21 client.go:347] Pipeline Run Context: id:2 name:"9fb395f7-4536-401c-be73-515420b7c56b" type_id:11 type:"system.PipelineRun" custom_properties:{key:"namespace" value:{strin
+I1218 03:23:04.789285      21 root_dag.go:133] Created execution: id:1 name:"run/9fb395f7-4536-401c-be73-515420b7c56b" type_id:12 type:"system.DAGExecution" last_known_state:RUNNING custom_properties:
+I1218 03:23:04.789400      21 main.go:272] output execution.ID=1
+time="2026-12-18T03:23:05.732Z" level=info msg="sub-process exited" argo=true error="<nil>"
+time="2026-12-18T03:23:05.732Z" level=info msg="/tmp/outputs/execution-id -> /var/run/argo/outputs/parameters//tmp/outputs/execution-id" argo=true
+time="2026-12-18T03:23:05.734Z" level=info msg="/tmp/outputs/iteration-count -> /var/run/argo/outputs/parameters//tmp/outputs/iteration-count" argo=true
+time="2026-12-18T03:23:05.734Z" level=info msg="/tmp/outputs/condition -> /var/run/argo/outputs/parameters//tmp/outputs/condition" argo=true

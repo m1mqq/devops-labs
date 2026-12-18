@@ -1,0 +1,48 @@
+$ ./deploy.sh up
+ Image lr1-api Building 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ Image lr1-api Built 
+ Volume lr1_pgadmin-data Creating 
+ Network lr1_backend Creating 
+ Volume lr1_pgdata Creating 
+ Volume lr1_pgdata Created 
+ Volume lr1_pgadmin-data Created 
+ Network lr1_backend Created 
+ Container deadlines-db Creating 
+ Container deadlines-db Created 
+ Container deadlines-api Creating 
+ Container deadlines-pgadmin Creating 
+ Container deadlines-api Created 
+ Container deadlines-pgadmin Created 
+ Container deadlines-db Starting 
+ Container deadlines-db Started 
+ Container deadlines-pgadmin Starting 
+ Container deadlines-db Waiting 
+ Container deadlines-pgadmin Started 
+ Container deadlines-db Healthy 
+ Container deadlines-api Starting 
+ Container deadlines-api Started 
+Очікуємо готовність API - OK
+--- Смоук-тест ---
+{"due":"2026-12-21","id":1,"subject":"DevOps","title":"Практичний проект 1"}
+
+[{"done":false,"due":"2026-12-21","id":1,"subject":"DevOps","title":"Практичний проект 1"}]
+
+NAME                IMAGE                   COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+deadlines-api       lr1-api                 "gunicorn --bind 0.0…"   api       44 seconds ago   Up 19 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+deadlines-db        postgres:16-alpine      "docker-entrypoint.s…"   db        49 seconds ago   Up 36 seconds (healthy)   127.0.0.1:5433->5432/tcp
+deadlines-pgadmin   dpage/pgadmin4:latest   "/entrypoint.sh"         pgadmin   44 seconds ago   Up 29 seconds             0.0.0.0:5050->80/tcp, [::]:5050->80/tcp
+API: http://localhost:8000   pgAdmin: http://localhost:5050
