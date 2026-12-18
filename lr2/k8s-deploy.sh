@@ -45,7 +45,7 @@ up() {
   for i in $(seq 1 20); do curl -fs localhost:30080/health >/dev/null && break; sleep 3; done
   curl -s -X POST localhost:30080/deadlines -H 'Content-Type: application/json' \
        -d '{"subject":"DevOps","title":"Практичний проект 2","due":"2026-12-21"}'; echo
-  curl -s -H 'Host: deadlines.localtest.me' localhost:8081/deadlines; echo
+  for i in $(seq 1 30); do curl -fs -H 'Host: deadlines.localtest.me' localhost:8081/deadlines && break; sleep 4; done; echo
 }
 
 down() { kind delete cluster --name "$CLUSTER"; }

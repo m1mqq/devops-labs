@@ -31,4 +31,9 @@ jobs:
       - name: Перевірка API
         run: |
           curl -fs localhost:30080/health
-          curl -fs -H 'Host: deadlines.localtest.me' localhost:8081/deadlines
+          # Ingress-контролеру потрібен час, щоб підхопити endpoints: повторюємо запит
+          for i in $(seq 1 30); do
+            curl -fs -H 'Host: deadlines.localtest.me' localhost:8081/deadlines && exit 0
+            sleep 4
+          done
+          echo "Ingress не відповів" && exit 1
